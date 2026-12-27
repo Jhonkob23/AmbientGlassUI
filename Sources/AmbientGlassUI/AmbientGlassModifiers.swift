@@ -622,50 +622,50 @@ private struct AmbientListRowBackgroundModifier: ViewModifier {
 /// selectable choice chips (`ambientChoiceChip`), and solid contrast badges (`AmbientBadge`).
 public enum AmbientCapsuleActionStyle {
     /// Solid, high-contrast semantic fill color safe for white foreground text/icons across all themes.
-    /// Uses explicit non-dynamic Apple HIG sRGB values so selected fills and unselected labels on white
-    /// capsules match 1:1 without dark-mode vibrancy washout.
+    /// Uses explicit non-dynamic Display P3 colors so hues stay clean and luminous on OLED displays
+    /// and match 1:1 between selected fills and unselected labels on white capsules without washout.
     public static func resolvedActionFill(for tint: Color?, theme: AmbientTheme) -> Color {
         guard let tint else {
-            return theme.isAmbientGlass ? theme.actionFillColor : Color(red: 0.00, green: 0.48, blue: 1.00)
+            return theme.isAmbientGlass ? theme.actionFillColor : Color(.displayP3, red: 0.00, green: 0.48, blue: 1.00)
         }
         if theme.isAmbientGlass {
             if tint == theme.accentTint {
                 return theme.actionFillColor
             }
             if tint == theme.chartPrimaryColor {
-                return Color(red: 0.11, green: 0.64, blue: 0.38)
+                return Color(.displayP3, red: 0.14, green: 0.72, blue: 0.40)
             }
             if tint == theme.chartSecondaryColor {
-                return Color(red: 0.88, green: 0.44, blue: 0.06)
+                return Color(.displayP3, red: 0.96, green: 0.52, blue: 0.04)
             }
         }
         switch tint {
         case .red:
-            return Color(red: 1.00, green: 0.23, blue: 0.19)
+            return Color(.displayP3, red: 1.00, green: 0.23, blue: 0.19)
         case .orange:
-            return Color(red: 1.00, green: 0.58, blue: 0.00)
+            return Color(.displayP3, red: 1.00, green: 0.58, blue: 0.00)
         case .yellow:
-            return Color(red: 0.92, green: 0.62, blue: 0.00)
+            return Color(.displayP3, red: 0.96, green: 0.72, blue: 0.00)
         case .green:
-            return Color(red: 0.20, green: 0.78, blue: 0.35)
+            return Color(.displayP3, red: 0.16, green: 0.80, blue: 0.36)
         case .mint:
-            return Color(red: 0.00, green: 0.78, blue: 0.75)
+            return Color(.displayP3, red: 0.00, green: 0.80, blue: 0.76)
         case .teal:
-            return Color(red: 0.19, green: 0.69, blue: 0.78)
+            return Color(.displayP3, red: 0.12, green: 0.72, blue: 0.82)
         case .cyan:
-            return Color(red: 0.20, green: 0.68, blue: 0.90)
+            return Color(.displayP3, red: 0.18, green: 0.74, blue: 0.96)
         case .blue:
-            return Color(red: 0.00, green: 0.48, blue: 1.00)
+            return Color(.displayP3, red: 0.00, green: 0.48, blue: 1.00)
         case .indigo:
-            return Color(red: 0.35, green: 0.34, blue: 0.84)
+            return Color(.displayP3, red: 0.36, green: 0.35, blue: 0.92)
         case .purple:
-            return Color(red: 0.69, green: 0.32, blue: 0.87)
+            return Color(.displayP3, red: 0.72, green: 0.32, blue: 0.92)
         case .pink:
-            return Color(red: 1.00, green: 0.18, blue: 0.33)
+            return Color(.displayP3, red: 1.00, green: 0.18, blue: 0.35)
         case .secondary:
-            return theme.isAmbientGlass ? Color(white: 0.42) : Color(white: 0.56)
+            return theme.isAmbientGlass ? Color(white: 0.44) : Color(white: 0.52)
         case .primary:
-            return theme.isAmbientGlass ? theme.actionFillColor : Color(red: 0.00, green: 0.48, blue: 1.00)
+            return theme.isAmbientGlass ? theme.actionFillColor : Color(.displayP3, red: 0.00, green: 0.48, blue: 1.00)
         default:
             return tint
         }
