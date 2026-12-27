@@ -667,41 +667,10 @@ public enum AmbientCapsuleActionStyle {
         }
     }
 
-    /// Readable semantic label/symbol color on a white/light unselected choice chip.
-    /// Uses explicit non-dynamic Apple HIG Light-Mode high-contrast sRGB colors so labels never
-    /// wash out to white inside dark ambient themes when rendered on a white capsule.
+    /// Unselected choice chip label/symbol color: matches `resolvedActionFill(for:theme:)` 1:1
+    /// so every chip keeps the exact same hue when unselected on a white capsule as its solid fill when selected.
     public static func resolvedChoiceUnselectedTint(for tint: Color?, theme: AmbientTheme) -> Color {
-        guard let tint else {
-            return theme.isAmbientGlass ? theme.actionFillColor : Color(red: 0.00, green: 0.38, blue: 0.88)
-        }
-        switch tint {
-        case .red:
-            return Color(red: 0.84, green: 0.00, blue: 0.08)
-        case .orange:
-            return Color(red: 0.79, green: 0.25, blue: 0.00)
-        case .yellow:
-            return Color(red: 0.68, green: 0.42, blue: 0.00)
-        case .green:
-            return Color(red: 0.14, green: 0.54, blue: 0.24)
-        case .mint:
-            return Color(red: 0.05, green: 0.51, blue: 0.48)
-        case .teal:
-            return Color(red: 0.00, green: 0.51, blue: 0.60)
-        case .cyan:
-            return Color(red: 0.00, green: 0.44, blue: 0.64)
-        case .blue:
-            return Color(red: 0.00, green: 0.38, blue: 0.88)
-        case .indigo:
-            return Color(red: 0.21, green: 0.20, blue: 0.64)
-        case .purple:
-            return Color(red: 0.54, green: 0.27, blue: 0.67)
-        case .pink:
-            return Color(red: 0.83, green: 0.06, blue: 0.27)
-        case .secondary, .primary:
-            return Color(white: 0.12)
-        default:
-            return theme.isAmbientGlass ? resolvedActionFill(for: tint, theme: theme) : tint
-        }
+        resolvedActionFill(for: tint, theme: theme)
     }
 
     /// Solid white/light backing fill for unselected choice chips.
@@ -797,7 +766,6 @@ private struct AmbientChoiceChipModifier: ViewModifier {
                 .controlSize(AmbientControlMetrics.choiceChipControlSize)
                 .buttonBorderShape(.capsule)
                 .tint(fillColor)
-                .environment(\.colorScheme, .light)
         }
     }
 }
