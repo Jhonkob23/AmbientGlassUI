@@ -762,6 +762,18 @@ public enum AmbientControlMetrics {
     public static let popoverConfirmIconFrame: CGFloat = 24
 }
 
+private struct AmbientUnselectedChoiceButtonStyle: PrimitiveButtonStyle {
+    let labelColor: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        Button(role: configuration.role, action: configuration.trigger) {
+            configuration.label
+                .foregroundStyle(labelColor)
+        }
+        .buttonStyle(.borderedProminent)
+    }
+}
+
 private struct AmbientChoiceChipModifier: ViewModifier {
     @Environment(\.ambientTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -781,8 +793,7 @@ private struct AmbientChoiceChipModifier: ViewModifier {
             let labelColor = AmbientCapsuleActionStyle.resolvedChoiceUnselectedTint(for: tint, theme: theme)
             let fillColor = AmbientCapsuleActionStyle.resolvedChoiceUnselectedFill(theme: theme, colorScheme: colorScheme)
             content
-                .foregroundStyle(labelColor)
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(AmbientUnselectedChoiceButtonStyle(labelColor: labelColor))
                 .controlSize(AmbientControlMetrics.choiceChipControlSize)
                 .buttonBorderShape(.capsule)
                 .tint(fillColor)
