@@ -668,32 +668,35 @@ public enum AmbientCapsuleActionStyle {
     }
 
     /// Readable semantic label/symbol color on a white/light unselected choice chip.
-    /// Calibrated to Apple HIG iOS System Colors; neutral tints use crisp black on white fills.
+    /// Uses explicit non-dynamic Apple HIG Light-Mode high-contrast sRGB colors so labels never
+    /// wash out to white inside dark ambient themes when rendered on a white capsule.
     public static func resolvedChoiceUnselectedTint(for tint: Color?, theme: AmbientTheme) -> Color {
-        guard let tint else { return theme.actionFillColor }
+        guard let tint else {
+            return theme.isAmbientGlass ? theme.actionFillColor : Color(red: 0.00, green: 0.38, blue: 0.88)
+        }
         switch tint {
         case .red:
-            return .red
+            return Color(red: 0.84, green: 0.00, blue: 0.08)
         case .orange:
-            return .orange
+            return Color(red: 0.79, green: 0.25, blue: 0.00)
         case .yellow:
-            return Color(red: 0.82, green: 0.50, blue: 0.0)
+            return Color(red: 0.68, green: 0.42, blue: 0.00)
         case .green:
-            return .green
+            return Color(red: 0.14, green: 0.54, blue: 0.24)
         case .mint:
-            return .mint
+            return Color(red: 0.05, green: 0.51, blue: 0.48)
         case .teal:
-            return .teal
+            return Color(red: 0.00, green: 0.51, blue: 0.60)
         case .cyan:
-            return .cyan
+            return Color(red: 0.00, green: 0.44, blue: 0.64)
         case .blue:
-            return .blue
+            return Color(red: 0.00, green: 0.38, blue: 0.88)
         case .indigo:
-            return .indigo
+            return Color(red: 0.21, green: 0.20, blue: 0.64)
         case .purple:
-            return .purple
+            return Color(red: 0.54, green: 0.27, blue: 0.67)
         case .pink:
-            return .pink
+            return Color(red: 0.83, green: 0.06, blue: 0.27)
         case .secondary, .primary:
             return Color(white: 0.12)
         default:
@@ -753,6 +756,7 @@ private struct AmbientChoiceChipModifier: ViewModifier {
                 .controlSize(.small)
                 .buttonBorderShape(.capsule)
                 .tint(fillColor)
+                .environment(\.colorScheme, .light)
         }
     }
 }
