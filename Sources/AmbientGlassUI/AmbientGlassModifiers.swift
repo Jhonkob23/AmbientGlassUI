@@ -622,8 +622,12 @@ private struct AmbientListRowBackgroundModifier: ViewModifier {
 /// selectable choice chips (`ambientChoiceChip`), and solid contrast badges (`AmbientBadge`).
 public enum AmbientCapsuleActionStyle {
     /// Solid, high-contrast semantic fill color safe for white foreground text/icons across all themes.
+    /// Uses explicit non-dynamic Apple HIG sRGB values so selected fills and unselected labels on white
+    /// capsules match 1:1 without dark-mode vibrancy washout.
     public static func resolvedActionFill(for tint: Color?, theme: AmbientTheme) -> Color {
-        guard let tint else { return theme.actionFillColor }
+        guard let tint else {
+            return theme.isAmbientGlass ? theme.actionFillColor : Color(red: 0.00, green: 0.48, blue: 1.00)
+        }
         if theme.isAmbientGlass {
             if tint == theme.accentTint {
                 return theme.actionFillColor
@@ -637,31 +641,31 @@ public enum AmbientCapsuleActionStyle {
         }
         switch tint {
         case .red:
-            return .red
+            return Color(red: 1.00, green: 0.23, blue: 0.19)
         case .orange:
-            return .orange
+            return Color(red: 1.00, green: 0.58, blue: 0.00)
         case .yellow:
-            return Color(red: 0.92, green: 0.62, blue: 0.0)
+            return Color(red: 0.92, green: 0.62, blue: 0.00)
         case .green:
-            return .green
+            return Color(red: 0.20, green: 0.78, blue: 0.35)
         case .mint:
-            return .mint
+            return Color(red: 0.00, green: 0.78, blue: 0.75)
         case .teal:
-            return .teal
+            return Color(red: 0.19, green: 0.69, blue: 0.78)
         case .cyan:
-            return .cyan
+            return Color(red: 0.20, green: 0.68, blue: 0.90)
         case .blue:
-            return .blue
+            return Color(red: 0.00, green: 0.48, blue: 1.00)
         case .indigo:
-            return .indigo
+            return Color(red: 0.35, green: 0.34, blue: 0.84)
         case .purple:
-            return .purple
+            return Color(red: 0.69, green: 0.32, blue: 0.87)
         case .pink:
-            return .pink
+            return Color(red: 1.00, green: 0.18, blue: 0.33)
         case .secondary:
             return theme.isAmbientGlass ? Color(white: 0.42) : Color(white: 0.56)
         case .primary:
-            return theme.actionFillColor
+            return theme.isAmbientGlass ? theme.actionFillColor : Color(red: 0.00, green: 0.48, blue: 1.00)
         default:
             return tint
         }
@@ -766,6 +770,7 @@ private struct AmbientChoiceChipModifier: ViewModifier {
                 .controlSize(AmbientControlMetrics.choiceChipControlSize)
                 .buttonBorderShape(.capsule)
                 .tint(fillColor)
+                .environment(\.colorScheme, .light)
         }
     }
 }

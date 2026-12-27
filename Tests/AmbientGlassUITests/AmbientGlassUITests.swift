@@ -362,18 +362,19 @@ struct AmbientGlassUITests {
 
     @Test("AmbientCapsuleActionStyle resolves solid action fills and unselected choice tints across themes")
     func capsuleActionTintResolution() {
-        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: nil, theme: .standard) == .blue)
-        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .red, theme: .standard) == .red)
-        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .orange, theme: .standard) == .orange)
-        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .indigo, theme: .standard) == .indigo)
-        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .purple, theme: .standard) == .purple)
+        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: nil, theme: .standard) == Color(red: 0.00, green: 0.48, blue: 1.00))
+        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .red, theme: .standard) == Color(red: 1.00, green: 0.23, blue: 0.19))
+        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .orange, theme: .standard) == Color(red: 1.00, green: 0.58, blue: 0.00))
+        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .cyan, theme: .standard) == Color(red: 0.20, green: 0.68, blue: 0.90))
+        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .indigo, theme: .standard) == Color(red: 0.35, green: 0.34, blue: 0.84))
+        #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .purple, theme: .standard) == Color(red: 0.69, green: 0.32, blue: 0.87))
 
         for theme in AmbientTheme.allCases where theme.isAmbientGlass {
             #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: nil, theme: theme) == theme.actionFillColor)
             #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: theme.accentTint, theme: theme) == theme.actionFillColor)
-            #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .red, theme: theme) == .red)
-            #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .indigo, theme: theme) == .indigo)
-            #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .purple, theme: theme) == .purple)
+            #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .red, theme: theme) == Color(red: 1.00, green: 0.23, blue: 0.19))
+            #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .indigo, theme: theme) == Color(red: 0.35, green: 0.34, blue: 0.84))
+            #expect(AmbientCapsuleActionStyle.resolvedActionFill(for: .purple, theme: theme) == Color(red: 0.69, green: 0.32, blue: 0.87))
             #expect(AmbientCapsuleActionStyle.resolvedChoiceUnselectedTint(for: nil, theme: theme) == AmbientCapsuleActionStyle.resolvedActionFill(for: nil, theme: theme))
             #expect(AmbientCapsuleActionStyle.resolvedChoiceUnselectedTint(for: .cyan, theme: theme) == AmbientCapsuleActionStyle.resolvedActionFill(for: .cyan, theme: theme))
             #expect(AmbientCapsuleActionStyle.resolvedChoiceUnselectedTint(for: .indigo, theme: theme) == AmbientCapsuleActionStyle.resolvedActionFill(for: .indigo, theme: theme))
