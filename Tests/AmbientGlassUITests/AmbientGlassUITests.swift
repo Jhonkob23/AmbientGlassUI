@@ -437,4 +437,80 @@ struct AmbientGlassUITests {
         }
         #expect(AmbientBackGlassStyle.glassTint(for: .amberWood, colorScheme: .dark) != AmbientBackGlassStyle.glassTint(for: .cobalt, colorScheme: .dark))
     }
+
+    @Test("AmbientImpactMotion preserves volume, sequences knock-rebound-windup-breakthrough beats, and collapses under Reduce Motion")
+    func impactMotionContract() {
+        let timing = AmbientImpactMotion.Timing.default
+        #expect(abs(timing.knock1SquashEnd - 0.08) < 0.0001)
+        #expect(abs(timing.knock1ApexTime - 0.22) < 0.0001)
+        #expect(abs(timing.knock2ImpactTime - 0.32) < 0.0001)
+        #expect(abs(timing.knock2SquashEnd - 0.40) < 0.0001)
+        #expect(abs(timing.knock2ApexTime - 0.54) < 0.0001)
+        #expect(abs(timing.windupEndTime - 0.84) < 0.0001)
+        #expect(abs(timing.breakthroughTime - 0.93) < 0.0001)
+        #expect(timing.totalDuration == timing.breakthroughTime)
+
+        #expect(AmbientImpactMotion.phase(at: -0.01) == .idle)
+        #expect(AmbientImpactMotion.phase(at: 0.04) == .knock1Impact)
+        #expect(AmbientImpactMotion.phase(at: 0.15) == .knock1Rebound)
+        #expect(AmbientImpactMotion.phase(at: 0.27) == .knock2Drop)
+        #expect(AmbientImpactMotion.phase(at: 0.36) == .knock2Impact)
+        #expect(AmbientImpactMotion.phase(at: 0.47) == .knock2Rebound)
+        #expect(AmbientImpactMotion.phase(at: 0.70) == .windup)
+        #expect(AmbientImpactMotion.phase(at: 0.88) == .breakthroughDive)
+        #expect(AmbientImpactMotion.phase(at: 1.00) == .settled)
+
+        // Volume preservation across every active phase
+        let sampleTimes: [TimeInterval] = [0.04, 0.15, 0.27, 0.36, 0.47, 0.70, 0.87, 0.91, 1.00]
+        for t in sampleTimes {
+            let pose = AmbientImpactMotion.pose(at: t, reduceMotion: false)
+            #expect(abs(pose.scaleX * pose.scaleY - 1.0) < 0.0001)
+            #expect(AmbientImpactMotion.pose(at: t, reduceMotion: true) == .identity)
+        }
+
+        // Knock #1 and Knock #2 compress vertically and widen horizontally
+        let knock1 = AmbientImpactMotion.pose(at: 0.04)
+        #expect(knock1.scaleY < 1.0)
+        #expect(knock1.scaleX > 1.0)
+        #expect(knock1.offsetY > 0)
+
+        let knock2 = AmbientImpactMotion.pose(at: 0.36)
+        #expect(knock2.scaleY < knock1.scaleY)
+        #expect(knock2.offsetY > knock1.offsetY)
+
+        // Rebounds lift above anchor and Knock #2 rebounds higher than Knock #1
+        let rebound1 = AmbientImpactMotion.pose(at: 0.219)
+        let rebound2 = AmbientImpactMotion.pose(at: 0.539)
+        #expect(rebound1.offsetY < -15)
+        #expect(rebound2.offsetY < rebound1.offsetY)
+
+        // Wind-up rocks and crouches higher before the final strike
+        let windup = AmbientImpactMotion.pose(at: 0.66)
+        #expect(windup.rotationDegrees != 0)
+        #expect(windup.offsetX != 0)
+        #expect(windup.offsetY <= -26)
+
+        // Settled breakthrough lands at compressed impact scale
+        let settled = AmbientImpactMotion.pose(at: 1.00)
+        #expect(settled.offsetX == 0)
+        #expect(settled.offsetY == 0)
+        #expect(abs(settled.scaleY - 0.84) < 0.0001)
+        #expect(abs(settled.scaleX * settled.scaleY - 1.0) < 0.0001)
+    }
+
+    @Test("Calibrated control metrics and in-scroll header title match design contract")
+    func controlMetricsAndScrollHeaderContract() {
+        #expect(AmbientControlMetrics.choiceChipControlSize == .regular)
+        #expect(AmbientControlMetrics.choiceChipLabelTextStyle == .subheadline)
+        #expect(AmbientControlMetrics.choiceChipIconTextStyle == .footnote)
+        #expect(AmbientControlMetrics.choiceGroupTitleTextStyle == .subheadline)
+        #expect(AmbientControlMetrics.compactValuePillTextStyle == .body)
+        #expect(AmbientControlMetrics.compactValuePillHorizontalPadding == 12)
+        #expect(AmbientControlMetrics.compactValuePillMinHeight == 34)
+        #expect(AmbientControlMetrics.popoverConfirmControlSize == .regular)
+        #expect(AmbientControlMetrics.popoverConfirmIconSize == 15)
+        #expect(AmbientControlMetrics.popoverConfirmIconFrame == 24)
+
+        _ = AmbientScrollHeaderTitle("Settings")
+    }
 }

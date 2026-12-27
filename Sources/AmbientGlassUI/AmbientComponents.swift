@@ -154,6 +154,28 @@ public struct AmbientLiveBackgroundToggle: View {
     }
 }
 
+// MARK: - Scroll Header Title
+
+/// Reusable large title placed directly inside a `ScrollView` or `List` header so it sits high
+/// near the top edge and scrolls away naturally with page content (as opposed to a system
+/// `.toolbarTitleDisplayMode(.inlineLarge)` bar or a detached `.overlay` title).
+public struct AmbientScrollHeaderTitle: View {
+    @Environment(\.ambientTheme) private var theme
+    private let title: String
+
+    public init(_ title: String) {
+        self.title = title
+    }
+
+    public var body: some View {
+        Text(title)
+            .font(theme.font(.largeTitle, weight: .bold))
+            .foregroundStyle(theme.primaryTextColor)
+            .textCase(nil)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 // MARK: - Card & Row
 
 /// Reusable glass card container with an uppercase header and optional trailing caption.

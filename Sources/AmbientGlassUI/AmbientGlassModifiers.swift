@@ -732,6 +732,36 @@ private struct AmbientCapsuleActionModifier: ViewModifier {
     }
 }
 
+/// Calibrated control sizing and typography tokens for interactive chips, group headers,
+/// compact value pills, and popover confirmation controls.
+///
+/// Row-level metadata badges (`AmbientBadge`) intentionally remain `.caption2` and are not
+/// enlarged by these interactive control tokens.
+public enum AmbientControlMetrics {
+    /// Native control size for selectable choice chips (`.ambientChoiceChip`).
+    public static let choiceChipControlSize: ControlSize = .regular
+    /// Typography style for choice chip labels (semibold).
+    public static let choiceChipLabelTextStyle: Font.TextStyle = .subheadline
+    /// Typography style for small leading icons inside choice chips (e.g. priority flag).
+    public static let choiceChipIconTextStyle: Font.TextStyle = .footnote
+    /// Typography style for choice-group section headings (semibold, primary text color).
+    public static let choiceGroupTitleTextStyle: Font.TextStyle = .subheadline
+
+    /// Typography style for compact interactive value pills (e.g. time trigger matching native `DatePicker`).
+    public static let compactValuePillTextStyle: Font.TextStyle = .body
+    /// Horizontal padding for compact interactive value pills (`12 pt`).
+    public static let compactValuePillHorizontalPadding: CGFloat = 12
+    /// Minimum height for compact interactive value pills (`34 pt`).
+    public static let compactValuePillMinHeight: CGFloat = 34
+
+    /// Native control size for circular popover confirmation buttons (`checkmark`).
+    public static let popoverConfirmControlSize: ControlSize = .regular
+    /// SF Symbol point size for circular popover confirmation buttons (`15 pt` bold).
+    public static let popoverConfirmIconSize: CGFloat = 15
+    /// Icon frame width/height inside circular popover confirmation buttons (`24 pt`).
+    public static let popoverConfirmIconFrame: CGFloat = 24
+}
+
 private struct AmbientChoiceChipModifier: ViewModifier {
     @Environment(\.ambientTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -744,7 +774,7 @@ private struct AmbientChoiceChipModifier: ViewModifier {
             content
                 .foregroundStyle(.white)
                 .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+                .controlSize(AmbientControlMetrics.choiceChipControlSize)
                 .buttonBorderShape(.capsule)
                 .tint(AmbientCapsuleActionStyle.resolvedActionFill(for: tint, theme: theme))
         } else {
@@ -753,7 +783,7 @@ private struct AmbientChoiceChipModifier: ViewModifier {
             content
                 .foregroundStyle(labelColor)
                 .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+                .controlSize(AmbientControlMetrics.choiceChipControlSize)
                 .buttonBorderShape(.capsule)
                 .tint(fillColor)
                 .environment(\.colorScheme, .light)
