@@ -22,7 +22,12 @@ A lightweight SwiftUI design system package for iOS and macOS featuring balanced
 - **Native dropdown picker with gradient circle swatches**:
   - `AmbientThemePicker` renders cached circular gradient swatches directly inside native iOS/macOS `Picker` menus.
 - **Ready-to-use UI primitives**:
-  - `AmbientCard`, `AmbientRow` + `AmbientIconRole`, `AmbientBadge`, `AmbientStatusDot`, `ambientInputField()`, `AmbientEmptyState`, `AmbientFlowRow`, `ambientSheetChrome()`.
+  - `AmbientCard`, `AmbientRow` + `AmbientIconRole`, `.ambientReservedIconWidth()`, `AmbientBadge`, `AmbientStatusDot`, `ambientInputField()`, `AmbientEmptyState`, `AmbientFlowRow`, `ambientSheetChrome()`.
+- **Reusable Motion & Liquid Glass Patterns**:
+  - `AmbientZoomSheetMotion` — `.ambientZoomTransitionSource` / `.ambientZoomSheetTransition` and calibrated `keyboardFocusDelay` for circular control ↔ modal sheet zoom transitions.
+  - `AmbientLiquidBudMotion` — `.ambientLiquidBudOverlay` for native `GlassEffectContainer` droplet pinching at `310°` with automatic `Canvas` metaball fallback.
+  - `AmbientPillFlightMotion` & `AmbientSpiralDepartureMotion` — screen-agnostic C¹-continuous S-curve orb→pill flight, symmetric `.ambientRowCollapseToOrb`, and counter-clockwise spiral departure math.
+  - `AmbientImpactMotion` — Disney-style volume-preserving squash-and-stretch, double-knock rebound, wind-up sway, and receiver recoil springs (all Reduce-Motion aware).
 - **Responsive Multi-Page Chart Pager (`AmbientChartPager`)**:
   - Combines inner horizontal Swift Charts scrolling (`chartScrollableAxes`) with outer Photos-style screen-edge card swiping (`AmbientScreenEdgeSlide`).
   - Automatic gesture conflict arbitration (inner chart scroll vs bar scrubbing vs card swipe) with rubber-band edge resistance, spring velocity settling, and `@GestureState` cancel recovery.

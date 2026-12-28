@@ -61,6 +61,17 @@ public extension View {
         modifier(AmbientInsetGroupedListModifier())
     }
 
+    /// Reserves a uniform leading icon column width for `Label` rows inside `List` / `Form`
+    /// on iOS 26+ / macOS 26+ so outline SF Symbols align vertically across sections.
+    @ViewBuilder
+    func ambientReservedIconWidth(_ width: CGFloat = 24) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            self.labelReservedIconWidth(width)
+        } else {
+            self
+        }
+    }
+
     /// Applies translucent row fill and optionally hides separator lines inside `List` sections
     /// when an ambient theme is active; preserves native system rows and separators in `.standard`.
     func ambientListRowBackground(hideSeparators: Bool = true) -> some View {

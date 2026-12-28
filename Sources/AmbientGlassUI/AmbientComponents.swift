@@ -82,6 +82,7 @@ public struct AmbientThemePicker: View {
                     .foregroundStyle(iconRole.color(for: theme))
                     .symbolRenderingMode(.hierarchical)
             }
+            .environment(\.symbolVariants, .none)
         }
     }
 }
@@ -116,6 +117,7 @@ public struct AmbientLiquidGlassToggle: View {
                     .foregroundStyle(iconRole.color(for: theme))
                     .symbolRenderingMode(.hierarchical)
             }
+            .environment(\.symbolVariants, .none)
         }
     }
 }
@@ -150,6 +152,7 @@ public struct AmbientLiveBackgroundToggle: View {
                     .foregroundStyle(iconRole.color(for: theme))
                     .symbolRenderingMode(.hierarchical)
             }
+            .environment(\.symbolVariants, .none)
         }
     }
 }
@@ -274,8 +277,8 @@ public struct AmbientRow: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
-            Label {
+        Label {
+            HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .foregroundStyle(theme.primaryTextColor)
@@ -285,25 +288,25 @@ public struct AmbientRow: View {
                             .foregroundStyle(theme.secondaryTextColor)
                     }
                 }
-            } icon: {
-                if let color = resolvedIconColor {
-                    Image(systemName: icon)
-                        .foregroundStyle(color)
-                        .symbolRenderingMode(.hierarchical)
-                } else {
-                    Image(systemName: icon)
-                        .foregroundStyle(.tint)
+
+                if let trailing, !trailing.isEmpty {
+                    Spacer(minLength: 8)
+                    Text(trailing)
+                        .font(theme.numericFont(.subheadline))
+                        .foregroundStyle(theme.secondaryTextColor)
                 }
             }
-            .environment(\.symbolVariants, .none)
-
-            if let trailing, !trailing.isEmpty {
-                Spacer(minLength: 8)
-                Text(trailing)
-                    .font(theme.numericFont(.subheadline))
-                    .foregroundStyle(theme.secondaryTextColor)
+        } icon: {
+            if let color = resolvedIconColor {
+                Image(systemName: icon)
+                    .foregroundStyle(color)
+                    .symbolRenderingMode(.hierarchical)
+            } else {
+                Image(systemName: icon)
+                    .foregroundStyle(.tint)
             }
         }
+        .environment(\.symbolVariants, .none)
         .padding(.vertical, 2)
     }
 
