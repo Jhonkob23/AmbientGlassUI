@@ -491,29 +491,36 @@ public enum AmbientDashedCircleStyle {
 // MARK: - Input Field Chrome
 
 public extension View {
-    /// Applies a clean translucent input-field surface in ambient themes without wireframe borders,
-    /// keeping platform-native bordered styling in `.standard`.
-    func ambientInputField(cornerRadius: CGFloat = 12) -> some View {
-        modifier(AmbientInputFieldModifier(cornerRadius: cornerRadius))
+    /// Applies a clean filled input-field surface in both ambient and standard themes without
+    /// wireframe borders or `.roundedBorder` clipping on multiline fields.
+    func ambientInputField(cornerRadius: CGFloat = 12, verticalPadding: CGFloat = 10) -> some View {
+        modifier(AmbientInputFieldModifier(cornerRadius: cornerRadius, verticalPadding: verticalPadding))
     }
 }
 
 private struct AmbientInputFieldModifier: ViewModifier {
     @Environment(\.ambientTheme) private var theme
     let cornerRadius: CGFloat
+    let verticalPadding: CGFloat
+
+    private var standardFillColor: Color {
+        #if canImport(UIKit)
+        Color(uiColor: .tertiarySystemFill)
+        #else
+        Color.primary.opacity(0.08)
+        #endif
+    }
 
     func body(content: Content) -> some View {
-        if theme.isAmbientGlass {
-            let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            content
-                .textFieldStyle(.plain)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
-                .background(Color.white.opacity(0.10), in: shape)
-        } else {
-            content
-                .textFieldStyle(.roundedBorder)
-        }
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .textFieldStyle(.plain)
+            .padding(.horizontal, 12)
+            .padding(.vertical, verticalPadding)
+            .background(
+                theme.isAmbientGlass ? Color.white.opacity(0.10) : standardFillColor,
+                in: shape
+            )
     }
 }
 
